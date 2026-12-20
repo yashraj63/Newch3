@@ -14,8 +14,8 @@ def title_card(cv, t):
     if a <= 0: return
     sl = (1 - eo(prog(t, 0.05, 0.6))) * 14
     dt(cv, 'CHAPTER 3', 'SemiBold', 30, ACC, W / 2, 264 + sl, a, sp=12)
-    dt(cv, 'WHAT OTHER COUNTRIES', 'ExtraBold', 112, WHITE, W / 2, 372 + sl, a)
-    dt(cv, 'ARE DOING', 'ExtraBold', 112, WHITE, W / 2, 500 + sl, a)
+    dt(cv, 'HOW NATIONS BUILD', 'ExtraBold', 112, WHITE, W / 2, 372 + sl, a)
+    dt(cv, 'TECHNOLOGICAL POWER', 'ExtraBold', 112, WHITE, W / 2, 500 + sl, a)
     lw = 760 * eo(prog(t, 0.2, 0.75))
     if lw > 1: rrect(cv, (W / 2 - lw / 2, 590, W / 2 + lw / 2, 596), 2, fill=ACC, a=a)
     dt(cv, 'US  ·  CHINA  ·  TAIWAN  ·  SOUTH KOREA', 'SemiBold', 34, GRAY, W / 2, 645 + sl, a * eo(prog(t, 0.35, 0.8)), sp=8)
@@ -102,15 +102,23 @@ def s_close(cv, t, A):
     dt(cv, 'NOT JUST COMPANIES', 'Black', 100, WHITE, W / 2, 230, eo(prog(t, t0, t0 + 0.4)) * ga, dy=(1 - eo(prog(t, t0, t0 + 0.4))) * 24)
     a2 = eo(prog(t, V(142.5), V(142.9))) * ga
     dt(cv, 'A COMPLETE ECOSYSTEM', 'Black', 100, ACC, W / 2, 345, a2, dy=(1 - eo(prog(t, V(142.5), V(143.0)))) * 24)
-    cxs = (330, 740, 1170, 1620)
-    for (txt, a0), cx in zip((('RESEARCH', 142.94), ('TALENT', 143.6), ('TECHNOLOGY', 144.18), ('MANUFACTURING', 145.12)), cxs):
-        p = back(prog(t, V(a0), V(a0) + 0.4))
-        if p > 0.02: pill(cv, cx, 600, txt, 38, SLATE, WHITE, ga, scale=p)
-    la = eo(prog(t, V(145.9), V(146.5)))
-    if la > 0.01:
-        for cx in cxs: line(cv, (cx, 660), (cx + (960 - cx) * la * 0.999, 660 + 150 * la), GRAY, 5, ga)
-    ec = back(prog(t, V(146.52), V(146.95)))
-    if ec > 0.02: pill(cv, 960, 860, 'ECOSYSTEM', 56, ACC, WHITE, ga, scale=ec)
+    base, hh, cw = 940, 360, 290
+    bl = eo(prog(t, V(142.6), V(143.2)))
+    if bl > 0.01: line(cv, (960 - 710 * bl, base + 4), (960 + 710 * bl, base + 4), GRAY, 4, ga)
+    cols = (('RESEARCH', 142.94, 450), ('TALENT', 143.6, 790), ('TECHNOLOGY', 144.18, 1130), ('MANUFACTURING', 145.12, 1470))
+    for lab, a0, cx in cols:
+        gp = eo(prog(t, V(a0), V(a0) + 0.7))
+        if gp <= 0.01: continue
+        h = hh * gp
+        rrect(cv, (cx - cw / 2, base - h, cx + cw / 2, base), 12, fill=SLATE, a=ga)
+        rrect(cv, (cx - cw / 2, base - h, cx + cw / 2, base - h + 8), 4, fill=ACC, a=ga)
+        if gp > 0.5: dt(cv, lab, 'ExtraBold', 28, WHITE, cx, base - h + 62, ga * clamp((gp - 0.5) * 2))
+    bp = eo(prog(t, V(146.52), V(147.2)))
+    if bp > 0.01:
+        bw = 1420 * bp
+        y0 = base - hh - 92
+        rrect(cv, (960 - bw / 2, y0, 960 + bw / 2, y0 + 80), 14, fill=ACC, a=ga)
+        if bp > 0.7: dt(cv, 'TECHNOLOGICAL POWER', 'Black', 44, WHITE, W / 2, y0 + 40, ga * clamp((bp - 0.7) / 0.3), sp=4)
 
 def load():
     c = lambda f, w: Card(N + f, w)
